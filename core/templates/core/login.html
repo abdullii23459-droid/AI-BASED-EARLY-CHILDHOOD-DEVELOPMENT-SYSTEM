@@ -1,0 +1,64 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Login | ECD Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="bg-shape bg-shape-1"></div>
+<div class="bg-shape bg-shape-2"></div>
+
+<main class="auth-shell">
+  <section class="brand-panel reveal">
+    <p class="pill">ECD Screening</p>
+    <h1 class="brand-title">Welcome Back to the Clinical Console</h1>
+    <p class="muted">
+      Monitor screenings, track follow-ups, and keep your workflow moving.
+    </p>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <h3>Fast Access</h3>
+        <p>Sign in and continue where you left off.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Secure Flow</h3>
+        <p>Built with role-based operational clarity.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="form-panel reveal">
+    <h2>Login</h2>
+    <p class="muted">Use your account credentials to enter the dashboard.</p>
+
+    {% if form.non_field_errors %}
+      <div class="form-errors">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form class="auth-form" method="post">
+      {% csrf_token %}
+
+      <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+      {{ form.username }}
+      {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+      {{ form.password }}
+      {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <input type="hidden" name="next" value="{% url 'dashboard' %}">
+
+      <button type="submit" class="btn btn-primary">Sign In</button>
+    </form>
+
+    <p class="switch-text">
+      Need an account?
+      <a href="{% url 'register' %}" class="text-link">Create one</a>
+    </p>
+  </section>
+</main>
+{% endblock %}

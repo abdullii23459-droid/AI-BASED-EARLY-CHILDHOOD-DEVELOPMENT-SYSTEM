@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="gradientBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0EA5E9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0284C7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradientAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle with Gradient -->
+  <circle cx="100" cy="100" r="95" fill="url(#gradientBg)" opacity="0.95"/>
+  <circle cx="100" cy="100" r="95" fill="none" stroke="white" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Decorative Elements -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="white" stroke-width="1" opacity="0.2"/>
+  
+  <!-- Main Shape: Stylized Child/Person -->
+  <g id="main-figure">
+    <!-- Head -->
+    <circle cx="100" cy="55" r="18" fill="white" opacity="0.95"/>
+    
+    <!-- Body curved line -->
+    <path d="M 95 75 Q 100 80 105 75 L 102 100 Q 100 105 98 100 Z" fill="white" opacity="0.9"/>
+    
+    <!-- Left Arm -->
+    <path d="M 85 85 Q 75 80 70 75" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Right Arm -->
+    <path d="M 115 85 Q 125 80 130 75" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Left Leg -->
+    <path d="M 92 105 L 88 130" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Right Leg -->
+    <path d="M 108 105 L 112 130" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.95"/>
+    
+    <!-- Smile -->
+    <path d="M 96 58 Q 100 62 104 58" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.9"/>
+    
+    <!-- Eyes -->
+    <circle cx="97" cy="53" r="2" fill="white" opacity="0.95"/>
+    <circle cx="103" cy="53" r="2" fill="white" opacity="0.95"/>
+  </g>
+  
+  <!-- Health Check Badge -->
+  <g id="health-badge">
+    <circle cx="145" cy="45" r="22" fill="url(#gradientAccent)"/>
+    <circle cx="145" cy="45" r="22" fill="none" stroke="white" stroke-width="2" opacity="0.3"/>
+    <!-- Checkmark -->
+    <path d="M 138 45 L 143 50 L 152 40" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <!-- Heart pulse icon - represents child health -->
+  <g id="heart-icon" opacity="0.7">
+    <path d="M 60 140 L 65 135 L 68 140 L 72 130" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

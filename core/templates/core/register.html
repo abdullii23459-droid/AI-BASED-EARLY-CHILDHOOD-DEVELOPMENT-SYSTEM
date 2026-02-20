@@ -1,0 +1,164 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Register | ECD Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="bg-shape bg-shape-1"></div>
+<div class="bg-shape bg-shape-2"></div>
+
+<main class="auth-shell auth-shell-reverse">
+  <section class="form-panel reveal">
+    <h2>Create Account</h2>
+    <p class="muted">Set up your profile to start managing screenings.</p>
+
+    {% if form.non_field_errors %}
+      <div class="form-errors">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form class="auth-form" method="post" id="registerForm">
+      {% csrf_token %}
+
+      <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+      {{ form.full_name }}
+      {% for error in form.full_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+      {{ form.username }}
+      {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+      {{ form.email }}
+      {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <label for="{{ form.governance_level.id_for_label }}">{{ form.governance_level.label }}</label>
+      {{ form.governance_level }}
+      {% if form.governance_level.help_text %}<p class="field-help">{{ form.governance_level.help_text|safe }}</p>{% endif %}
+      {% for error in form.governance_level.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <!-- Location Fields - AWW Role -->
+      <div class="location-fields-group" data-role="aww">
+        <label for="{{ form.anganwadi_centre.id_for_label }}">{{ form.anganwadi_centre.label }}</label>
+        {{ form.anganwadi_centre }}
+        {% for error in form.anganwadi_centre.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <!-- Location Fields - Sector Role -->
+      <div class="location-fields-group" data-role="sector">
+        <label for="{{ form.sector_name.id_for_label }}">{{ form.sector_name.label }}</label>
+        {{ form.sector_name }}
+        {% for error in form.sector_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <!-- Location Fields - Mandal Role -->
+      <div class="location-fields-group" data-role="mandal">
+        <label for="{{ form.mandal_name.id_for_label }}">{{ form.mandal_name.label }}</label>
+        {{ form.mandal_name }}
+        {% for error in form.mandal_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <!-- Location Fields - District Role -->
+      <div class="location-fields-group" data-role="district">
+        <label for="{{ form.district_name.id_for_label }}">{{ form.district_name.label }}</label>
+        {{ form.district_name }}
+        {% for error in form.district_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <!-- Location Fields - State Role -->
+      <div class="location-fields-group" data-role="state">
+        <label for="{{ form.state_name.id_for_label }}">{{ form.state_name.label }}</label>
+        {{ form.state_name }}
+        {% for error in form.state_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+
+      <label for="{{ form.password1.id_for_label }}">Password</label>
+      {{ form.password1 }}
+      {% for error in form.password1.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+      {{ form.password2 }}
+      {% for error in form.password2.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+
+      <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+
+    <script>
+      // Role-based location field visibility
+      document.addEventListener('DOMContentLoaded', function() {
+        const governanceSelect = document.getElementById('governanceSelect');
+        const locationFieldsGroups = document.querySelectorAll('.location-fields-group');
+        
+        function updateLocationFields() {
+          const selectedRole = governanceSelect.value;
+          
+          locationFieldsGroups.forEach(group => {
+            const role = group.getAttribute('data-role');
+            // Get either input or select element
+            const input = group.querySelector('input');
+            const select = group.querySelector('select');
+            const field = input || select;
+            
+            if (role === selectedRole) {
+              // SHOW this field
+              group.style.display = 'block';
+              if (field) field.required = true;
+              
+              // For state role, set default value and make it readonly
+              if (role === 'state' && input) {
+                input.value = 'Andhra Pradesh';
+                input.readOnly = true;
+                input.style.backgroundColor = '#f5f5f5';
+                input.style.cursor = 'not-allowed';
+              } else if (field) {
+                if (input) {
+                  input.readOnly = false;
+                  input.style.backgroundColor = '';
+                  input.style.cursor = 'auto';
+                }
+              }
+            } else {
+              // HIDE this field
+              group.style.display = 'none';
+              if (field) field.required = false;
+            }
+          });
+        }
+        
+        // Initialize on page load
+        updateLocationFields();
+        
+        // Update when role is changed
+        governanceSelect.addEventListener('change', updateLocationFields);
+      });
+    </script>
+
+    <p class="switch-text">
+      Already have an account?
+      <a href="{% url 'login' %}" class="text-link">Sign in</a>
+    </p>
+  </section>
+
+  <section class="brand-panel reveal">
+    <p class="pill">Team Onboarding</p>
+    <h1 class="brand-title">Build a Reliable Screening Workflow</h1>
+    <p class="muted">
+      Invite staff, standardize intake, and keep patient records organized.
+    </p>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <h3>Role Aware</h3>
+        <p>Assign permissions by operational responsibility.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Structured Data</h3>
+        <p>Capture consistent information from day one.</p>
+      </article>
+    </div>
+  </section>
+</main>
+{% endblock %}

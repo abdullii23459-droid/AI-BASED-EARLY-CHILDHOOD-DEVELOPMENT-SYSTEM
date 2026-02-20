@@ -1,0 +1,182 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | ECD Portal{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-bg"></div>
+
+<header class="topbar reveal">
+  <div>
+    <img src="/assests/ap_logo.png" alt="AP Government Logo" class="logo">
+    <p class="pill">ECD Program</p>
+    <h1 class="page-title">Screening Dashboard</h1>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <div>
+        <p class="muted">Welcome, {{ full_name }}.</p>
+        {% if governance_level %}
+        <p class="muted" style="font-size: 0.9em; color: #666;">
+          <strong>Role:</strong> 
+          {% if governance_level == 'aww' %}Anganwadi Worker{% elif governance_level == 'sector' %}Sector Supervisor{% elif governance_level == 'mandal' %}Mandal CDPO{% elif governance_level == 'district' %}District Officer{% elif governance_level == 'state' %}State Administrator{% else %}{{ governance_level }}{% endif %}
+        </p>
+        {% endif %}
+        
+        <!-- District-based filtering indicator -->
+        {% if location_context.district_name %}
+        <div style="background-color: #e3f2fd; border-left: 4px solid #1976d2; padding: 8px 12px; margin-top: 8px; border-radius: 3px;">
+          <p style="margin: 0; font-size: 0.85em; color: #1565c0;">
+            <strong>📍 Filtered by District:</strong> {{ location_context.district_name }}
+          </p>
+        </div>
+        {% endif %}
+        
+        {% if location_context.anganwadi_centre %}
+        <p class="muted" style="font-size: 0.9em; color: #666;"><strong>Centre:</strong> {{ location_context.anganwadi_centre }}</p>
+        {% endif %}
+        {% if location_context.sector_name %}
+        <p class="muted" style="font-size: 0.9em; color: #666;"><strong>Sector:</strong> {{ location_context.sector_name }}</p>
+        {% endif %}
+        {% if location_context.mandal_name %}
+        <p class="muted" style="font-size: 0.9em; color: #666;"><strong>Mandal:</strong> {{ location_context.mandal_name }}</p>
+        {% endif %}
+        {% if location_context.district_name %}
+        <p class="muted" style="font-size: 0.9em; color: #666;"><strong>District:</strong> {{ location_context.district_name }}</p>
+        {% endif %}
+        {% if location_context.state_name %}
+        <p class="muted" style="font-size: 0.9em; color: #666;"><strong>State:</strong> {{ location_context.state_name }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <nav class="top-actions">
+    <a href="{% url 'register' %}" class="btn btn-ghost">Invite Member</a>
+    <form action="{% url 'logout' %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline">Log Out</button>
+    </form>
+  </nav>
+</header>
+
+<main class="dashboard-grid">
+  <section class="card hero reveal">
+    <h2>Today at a Glance</h2>
+    <p class="muted">Live snapshot.</p>
+    <div class="stat-row">
+      <article class="stat-item stagger">
+        <span class="stat-label">Registered Children</span>
+        <strong class="stat-value">{{ stats.registered_children|default:"-" }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="card table-card reveal">
+    <h3>Registered Children</h3>
+
+    {% if minimal_error %}
+      <p class="table-error">{{ minimal_error }}</p>
+    {% elif minimal_columns %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              {% for column in minimal_columns %}
+                <th>{{ column }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in minimal_rows %}
+              <tr>
+                {% for value in row %}
+                  <td>{{ value|default_if_none:"-" }}</td>
+                {% endfor %}
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="{{ minimal_columns|length }}">No rows found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No columns found for this table.</p>
+    {% endif %}
+  </section>
+
+  {% if show_child_delay_summary %}
+  <section class="card table-card reveal">
+    <h3>Child Delay Summary</h3>
+
+    {% if delay_error %}
+      <p class="table-error">{{ delay_error }}</p>
+    {% elif delay_columns %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              {% for column in delay_columns %}
+                <th>{{ column }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in delay_rows %}
+              <tr>
+                {% for value in row %}
+                  <td>{{ value|default_if_none:"-" }}</td>
+                {% endfor %}
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="{{ delay_columns|length }}">No rows found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No columns found for this table.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if show_child_bps_summary %}
+  <section class="card table-card reveal">
+    <h3>Child BPS Horizontal Latest</h3>
+
+    {% if bps_error %}
+      <p class="table-error">{{ bps_error }}</p>
+    {% elif bps_columns %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              {% for column in bps_columns %}
+                <th>{{ column }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in bps_rows %}
+              <tr>
+                {% for value in row %}
+                  <td>{{ value|default_if_none:"-" }}</td>
+                {% endfor %}
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="{{ bps_columns|length }}">No rows found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No columns found for this table.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+</main>
+{% endblock %}
